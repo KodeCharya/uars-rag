@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.cache/
+.freebuff/
+results/
+logs/
+data/processed/
+data/models/
+data/raw/

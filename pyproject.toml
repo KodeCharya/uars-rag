@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uars-rag"
+version = "0.1.0"
+description = "Experimental harness for claim-level uncertainty-guided RAG systems"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "PyYAML>=6.0",
+  "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+dense = ["sentence-transformers>=2.7"]
+hf = ["torch>=2.1", "transformers>=4.40", "accelerate>=0.29"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["uars_rag*"]

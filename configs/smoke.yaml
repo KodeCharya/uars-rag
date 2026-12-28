@@ -1,0 +1,82 @@
+run:
+  run_name: smoke
+  seed: 13
+  output_dir: results
+  log_dir: logs
+  cache_dir: .cache/uars_rag
+  cache_enabled: true
+
+data:
+  corpus_path: data/smoke/corpus.jsonl
+  examples_path: data/smoke/examples.jsonl
+  max_examples: 0
+
+retrieval:
+  naive_backend: dense
+  initial_k: 4
+  claim_k: 2
+  bm25_k1: 1.5
+  bm25_b: 0.75
+  embedder: hashing
+  embedding_dim: 256
+  reranker: lexical
+  rrf_k: 60
+  hybrid_candidates: 12
+
+generation:
+  backend: extractive
+  max_new_tokens: 128
+  temperature: 0.0
+
+claims:
+  backend: sentence
+  max_new_tokens: 128
+
+verification:
+  backend: lexical
+
+uncertainty:
+  weights: [-0.5, 0.0, 1.4, 0.4, 1.0]
+  tau_U: 0.6
+  tau_S: 0.7
+  tau_K: 0.5
+  tau_P: 0.15
+  alpha: 1.0
+  evidence_per_claim: 3
+  tau_abstain: 0.25
+  confidence_aggregation: min
+
+controller:
+  max_rounds: 2
+  max_retrieval_calls: 3
+  max_llm_calls: 8
+  token_budget: 0
+  max_tries_per_claim: 2
+  min_risk_reduction: 0.02
+  min_benefit_per_cost: 0.0
+  no_progress_patience: 1
+  monotone_acceptance: true
+  enable_abstention: true
+
+evaluation:
+  decomposer: sentence
+  verifier: lexical
+  support_threshold: 0.55
+  contradiction_threshold: 0.5
+  n_bootstrap: 1000
+  bootstrap_seed: 13
+  bootstrap_confidence: 0.95
+  run_comparisons: true
+
+cost:
+  retrieval_call: 1.0
+  tokens_per_1k: 0.2
+  latency_per_second: 0.05
+
+systems:
+  - naive_rag
+  - hybrid_rag
+  - verification_rag
+  - uncertainty_rag
+  - adaptive_rag
+  - uars_rag

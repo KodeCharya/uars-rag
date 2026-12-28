@@ -1,0 +1,94 @@
+run:
+  run_name: full_local
+  seed: 13
+  output_dir: results
+  log_dir: logs
+  cache_dir: .cache/uars_rag
+  cache_enabled: true
+
+data:
+  corpus_path: data/processed/hotpotqa/corpus.jsonl
+  examples_path: data/processed/hotpotqa_split/test.jsonl
+  max_examples: 300
+  sample_seed: 13
+
+retrieval:
+  naive_backend: dense
+  initial_k: 10
+  claim_k: 5
+  bm25_k1: 1.5
+  bm25_b: 0.75
+  embedder: sentence_transformer
+  embedding_dim: 256  # used only by the hashing fallback
+  embedding_model: BAAI/bge-small-en-v1.5
+  reranker: cross_encoder
+  reranker_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  rrf_k: 60
+  hybrid_candidates: 30
+
+generation:
+  backend: hf
+  model_id: Qwen/Qwen2.5-7B-Instruct
+  max_new_tokens: 512
+  temperature: 0.0
+  load_in_4bit: true
+  api_base_env: OPENAI_BASE_URL
+  api_key_env: OPENAI_API_KEY
+  request_timeout_s: 120
+
+claims:
+  backend: llm
+  max_new_tokens: 512
+
+verification:
+  backend: nli
+  nli_model: cross-encoder/nli-deberta-v3-small
+
+uncertainty:
+  # Replace these hand-set weights with fitted weights from a calibration split
+  # before evaluating on the test split.
+  weights: [-0.5, 0.0, 1.4, 0.4, 1.0]
+  tau_U: 0.6
+  tau_S: 0.7
+  tau_K: 0.5
+  tau_P: 0.15
+  alpha: 1.0
+  evidence_per_claim: 3
+  tau_abstain: 0.25
+  confidence_aggregation: min
+
+controller:
+  max_rounds: 3
+  max_retrieval_calls: 4
+  max_llm_calls: 20
+  token_budget: 0
+  max_tries_per_claim: 2
+  min_risk_reduction: 0.02
+  min_benefit_per_cost: 0.0
+  no_progress_patience: 1
+  monotone_acceptance: true
+  enable_abstention: true
+
+evaluation:
+  decomposer: llm
+  verifier: nli
+  nli_model: cross-encoder/nli-deberta-v3-small
+  support_threshold: 0.55
+  contradiction_threshold: 0.5
+  n_bootstrap: 10000
+  bootstrap_seed: 13
+  bootstrap_confidence: 0.95
+  run_comparisons: true
+
+cost:
+  retrieval_call: 1.0
+  tokens_per_1k: 0.2
+  latency_per_second: 0.05
+
+systems:
+  - naive_rag
+  - hybrid_rag
+  - verification_rag
+  - uncertainty_rag
+  - adaptive_rag
+  - uars_rag

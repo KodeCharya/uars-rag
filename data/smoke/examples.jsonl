@@ -1,0 +1,8 @@
+{"id": "q1", "dataset": "smoke", "question": "Where is the Eiffel Tower located?", "answers": ["Paris"], "gold_passages": ["d1"]}
+{"id": "q2", "dataset": "smoke", "question": "Who wrote the first algorithm intended for a machine?", "answers": ["Ada Lovelace"], "gold_passages": ["d3"]}
+{"id": "q3", "dataset": "smoke", "question": "What is the capital of France?", "answers": ["Paris"], "gold_passages": ["d2"]}
+{"id": "q4", "dataset": "smoke", "question": "Which river flows through Egypt?", "answers": ["Nile"], "gold_passages": ["d6"]}
+{"id": "q5", "dataset": "smoke", "question": "What is the highest mountain above sea level?", "answers": ["Mount Everest"], "gold_passages": ["d7"]}
+{"id": "q6", "dataset": "smoke", "question": "At what temperature does water boil at sea level?", "answers": ["100 degrees Celsius"], "gold_passages": ["d9"]}
+{"id": "q7", "dataset": "smoke", "question": "Who designed the Analytical Engine?", "answers": ["Charles Babbage"], "gold_passages": ["d4"]}
+{"id": "q8", "dataset": "smoke", "question": "When was the Eiffel Tower completed?", "answers": ["1889"], "gold_passages": ["d1"]}
